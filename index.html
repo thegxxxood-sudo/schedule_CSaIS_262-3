@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1015">
+<meta name="theme-color" content="#070d12">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Расписание зимней экзаменационной сессии группы КНиИС-262/3, КазУТБ, 21 - 30 декабря 2026.">
 
@@ -22,54 +22,69 @@
 
 <style>
   :root {
-    --bg: #0b1015;
-    --bg-top: #101922;
-    --surface: #121922;
-    --surface-2: #18212c;
-    --surface-hover: #1c2734;
-    --line: #222f3e;
-    --line-strong: #324458;
+    --bg: #070d12;
+    --bg-deep: #05090d;
 
-    --text: #e9f0f2;
-    --text-2: #a9bac0;
-    --text-3: #7f949c;
+    /* Calm dark graphite-teal Liquid Glass tokens (no red) */
+    --glass-fill: rgba(19, 29, 39, 0.44);
+    --glass-fill-strong: rgba(22, 35, 47, 0.56);
+    --glass-fill-pill: rgba(255, 255, 255, 0.085);
+    --glass-fill-active: rgba(94, 212, 198, 0.16);
+    --glass-fill-hover: rgba(255, 255, 255, 0.11);
 
-    /* Calm teal accent inspired by the original schedule */
-    --accent: #4ec4b5;
-    --accent-hover: #64d1c3;
-    --accent-ink: #081c1a;
-    --accent-soft: rgba(78, 196, 181, 0.12);
-    --accent-line: rgba(78, 196, 181, 0.34);
+    --glass-edge: rgba(255, 255, 255, 0.14);
+    --glass-edge-soft: rgba(255, 255, 255, 0.08);
+    --glass-spec-top: rgba(255, 255, 255, 0.28);
+    --glass-spec-bottom: rgba(145, 224, 216, 0.14);
+    --glass-blur: blur(22px) saturate(175%) brightness(1.06);
+    --glass-blur-pill: blur(18px) saturate(185%) brightness(1.1);
 
-    /* Format semantic palette (soft, eye-friendly, no harsh reds) */
-    --oral: #7ab8e8;
-    --oral-bg: rgba(122, 184, 232, 0.12);
-    --oral-line: rgba(122, 184, 232, 0.28);
+    --text: #eef4f6;
+    --text-2: #b3c5cc;
+    --text-3: #839aa3;
 
-    --test: #7ed3a8;
-    --test-bg: rgba(126, 211, 168, 0.12);
-    --test-line: rgba(126, 211, 168, 0.28);
+    --accent: #5ed4c6;
+    --accent-bright: #8de6db;
+    --accent-ink: #041d1a;
+    --accent-soft: rgba(94, 212, 198, 0.14);
+    --accent-line: rgba(94, 212, 198, 0.36);
 
-    --written: #e3be76;
-    --written-bg: rgba(227, 190, 118, 0.12);
-    --written-line: rgba(227, 190, 118, 0.28);
+    /* Semantic format colors (calm, zero red) */
+    --oral: #86c3f0;
+    --oral-bg: rgba(134, 195, 240, 0.14);
+    --oral-line: rgba(134, 195, 240, 0.30);
 
-    --done-bg: #0f151c;
+    --test: #82d9ad;
+    --test-bg: rgba(130, 217, 173, 0.14);
+    --test-line: rgba(130, 217, 173, 0.30);
 
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
-    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+    --written: #e6c27e;
+    --written-bg: rgba(230, 194, 126, 0.14);
+    --written-line: rgba(230, 194, 126, 0.30);
 
-    --radius-sm: 9px;
-    --radius-md: 13px;
-    --radius-lg: 18px;
+    --radius-pill: 999px;
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
 
+    --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --target-size: 36px;
+    --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    --target-size: 38px;
+
+    --shadow-glass:
+      0 12px 34px rgba(0, 0, 0, 0.32),
+      0 2px 8px rgba(0, 0, 0, 0.18),
+      inset 0 1px 0 var(--glass-spec-top),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    --shadow-pill:
+      0 6px 18px rgba(0, 0, 0, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
 
     color-scheme: dark;
     accent-color: var(--accent);
-    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-color: rgba(131, 154, 163, 0.35) transparent;
   }
 
   @media (max-width: 680px), (pointer: coarse) {
@@ -92,10 +107,7 @@
 
   body {
     margin: 0;
-    background:
-      linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 340px),
-      var(--bg);
-    background-repeat: no-repeat;
+    background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -107,7 +119,7 @@
   }
 
   ::selection {
-    background: rgba(78, 196, 181, 0.28);
+    background: rgba(94, 212, 198, 0.28);
     color: var(--text);
   }
 
@@ -137,7 +149,16 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Subtle animated background layer */
+  /* Hidden SVG filter definitions for subtle Chromium refraction */
+  .svg-defs {
+    position: fixed;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Live deep teal ambient + constellation canvas so Liquid Glass refracts real depth */
   .bg-canvas {
     position: fixed;
     inset: 0;
@@ -146,14 +167,86 @@
     z-index: 0;
     pointer-events: none;
     display: block;
-    opacity: 0.9;
   }
 
-  /* Shell */
+  /* Reusable iOS 26 Liquid Glass surface */
+  .glass {
+    position: relative;
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-edge-soft);
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Curved L-arc specular corner highlights (top-left and bottom-right, following card radius) */
+  .glass-arcs {
+    position: relative;
+  }
+
+  .glass-arcs::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.75px;
+    background:
+      radial-gradient(120px 80px at 0% 0%, rgba(168, 240, 232, 0.85), rgba(94, 212, 198, 0.35) 38%, transparent 72%),
+      radial-gradient(120px 80px at 100% 100%, rgba(134, 195, 240, 0.72), rgba(94, 212, 198, 0.28) 38%, transparent 72%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Subtle moving pointer sheen on hero card */
+  .glass-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(280px circle at var(--gx, 18%) var(--gy, 14%), rgba(168, 240, 232, 0.11), transparent 62%);
+    pointer-events: none;
+    opacity: 0.9;
+    transition: opacity 220ms var(--ease-out);
+    z-index: 1;
+  }
+
+  /* Optional Chromium SVG refraction on key glass pills (text stays sharp because filter is on ::before) */
+  .liquid-refract {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .liquid-refract::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(94, 212, 198, 0.06) 45%, rgba(255, 255, 255, 0.04) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(190%);
+    backdrop-filter: blur(18px) saturate(190%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  @supports (backdrop-filter: url(#liquid-glass-refract)) {
+    .liquid-refract::before {
+      backdrop-filter: url(#liquid-glass-refract) blur(14px) saturate(185%) brightness(1.08);
+    }
+  }
+
+  /* Page container */
   .page {
     position: relative;
     z-index: 1;
-    max-width: 78rem;
+    max-width: 76rem;
     margin: 0 auto;
     padding:
       max(1rem, env(safe-area-inset-top, 0px))
@@ -177,16 +270,23 @@
     }
   }
 
-  /* Top compact header */
+  /* Compact Liquid Glass Header */
   .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem 1.25rem;
     flex-wrap: wrap;
-    padding-bottom: 1rem;
+    padding: 0.75rem 1rem 0.75rem 1.25rem;
     margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+
+  @media (max-width: 640px) {
+    .header {
+      padding: 0.875rem 1rem;
+      border-radius: 20px;
+    }
   }
 
   .brand {
@@ -198,10 +298,10 @@
 
   .brand h1 {
     margin: 0;
-    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+    font-size: clamp(1.3125rem, 1.12rem + 0.75vw, 1.625rem);
     font-weight: 700;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--text);
   }
 
@@ -210,8 +310,8 @@
   }
 
   .brand-meta {
-    font-size: 0.875rem;
-    color: var(--text-3);
+    font-size: 0.84375rem;
+    color: var(--text-2);
   }
 
   .header-actions {
@@ -221,29 +321,32 @@
     flex-wrap: wrap;
   }
 
-  /* Buttons */
+  /* Liquid Glass Capsule Buttons */
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.4375rem;
     min-block-size: var(--target-size);
-    padding: 0.375rem 0.75rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-    background: var(--surface);
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-edge);
+    background: var(--glass-fill-pill);
+    -webkit-backdrop-filter: var(--glass-blur-pill);
+    backdrop-filter: var(--glass-blur-pill);
     color: var(--text);
     font-size: 0.8125rem;
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
     user-select: none;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-pill);
     transition:
-      background-color 150ms var(--ease-out),
-      border-color 150ms var(--ease-out),
-      color 150ms var(--ease-out),
-      transform 140ms var(--ease-out);
+      background-color 180ms var(--ease-liquid),
+      border-color 180ms var(--ease-liquid),
+      color 180ms var(--ease-liquid),
+      transform 160ms var(--ease-liquid);
   }
 
   .btn svg {
@@ -254,36 +357,39 @@
 
   @media (hover: hover) and (pointer: fine) {
     .btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--line-strong);
+      background: var(--glass-fill-hover);
+      border-color: rgba(255, 255, 255, 0.24);
     }
   }
 
   .btn:active {
-    transform: scale(0.97);
+    transform: scale(0.95);
   }
 
   .btn-accent {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(114, 224, 211, 0.92), rgba(78, 196, 181, 0.88));
+    border-color: rgba(190, 248, 240, 0.55);
     color: var(--accent-ink);
-    font-weight: 600;
+    font-weight: 650;
+    box-shadow:
+      0 8px 22px rgba(78, 196, 181, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .btn-accent:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
+      background: linear-gradient(135deg, rgba(132, 232, 220, 0.96), rgba(94, 212, 198, 0.92));
+      border-color: rgba(215, 252, 247, 0.72);
     }
   }
 
   .btn.is-active {
     background: var(--accent-soft);
     border-color: var(--accent-line);
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
-  /* Top Hero: Next Exam Spotlight (immediately visible on mobile and desktop) */
+  /* Top Grid: Nearest Exam + Queue (immediately visible on phone & desktop) */
   .top-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -293,20 +399,24 @@
 
   @media (min-width: 900px) {
     .top-grid {
-      grid-template-columns: minmax(0, 1.35fr) minmax(19rem, 0.65fr);
+      grid-template-columns: minmax(0, 1.32fr) minmax(19.5rem, 0.68fr);
       gap: 1.25rem;
     }
   }
 
   .now-card {
-    background: linear-gradient(155deg, rgba(78, 196, 181, 0.12) 0%, rgba(18, 25, 34, 0.92) 58%);
-    border: 1px solid var(--accent-line);
     border-radius: var(--radius-lg);
-    padding: 1.25rem 1.375rem;
-    box-shadow: var(--shadow-sm);
+    padding: 1.375rem 1.5rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.875rem;
+    overflow: hidden;
+    background: linear-gradient(148deg, rgba(94, 212, 198, 0.14) 0%, rgba(16, 26, 36, 0.52) 55%, rgba(134, 195, 240, 0.08) 100%);
+  }
+
+  .now-card > * {
+    position: relative;
+    z-index: 3;
   }
 
   .now-top {
@@ -323,7 +433,7 @@
     gap: 0.4375rem;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .now-label svg {
@@ -335,10 +445,11 @@
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--text);
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    padding: 0.2rem 0.625rem;
-    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
   .now-main {
@@ -355,10 +466,10 @@
   }
 
   .now-time {
-    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
     font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     color: var(--text);
   }
 
@@ -370,9 +481,9 @@
 
   .now-title {
     margin: 0.125rem 0 0;
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.24;
     letter-spacing: -0.015em;
     color: var(--text);
     text-wrap: balance;
@@ -394,17 +505,18 @@
   }
 
   .now-progress {
-    height: 5px;
-    border-radius: 999px;
-    background: var(--surface-2);
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.08);
     overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
   }
 
   .now-progress-fill {
     height: 100%;
-    border-radius: 999px;
-    background: var(--accent);
-    transition: width 300ms var(--ease-out);
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--accent), var(--oral));
+    transition: width 320ms var(--ease-liquid);
   }
 
   .now-actions {
@@ -415,13 +527,10 @@
     padding-top: 0.125rem;
   }
 
-  /* Secondary compact info card: Next in queue + progress */
+  /* Queue Card */
   .queue-card {
-    background: rgba(18, 25, 34, 0.92);
-    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     padding: 1.25rem 1.375rem;
-    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -438,7 +547,7 @@
   .queue-title {
     margin: 0;
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 650;
     color: var(--text);
   }
 
@@ -451,6 +560,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    margin-top: 0.75rem;
   }
 
   .queue-item {
@@ -458,23 +568,27 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.5625rem 0.6875rem;
-    border-radius: var(--radius-sm);
-    background: var(--surface-2);
-    border: 1px solid var(--line);
+    padding: 0.625rem 0.75rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     text-align: left;
-    transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), transform 130ms var(--ease-out);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition:
+      border-color 160ms var(--ease-liquid),
+      background-color 160ms var(--ease-liquid),
+      transform 140ms var(--ease-liquid);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .queue-item:hover {
-      border-color: var(--line-strong);
-      background: var(--surface-hover);
+      background: rgba(255, 255, 255, 0.095);
+      border-color: rgba(255, 255, 255, 0.18);
     }
   }
 
   .queue-item:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   .queue-item-left {
@@ -501,7 +615,7 @@
   .queue-item-date {
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--accent-bright);
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -509,7 +623,7 @@
   .session-meter {
     display: flex;
     flex-direction: column;
-    gap: 0.375rem;
+    gap: 0.4375rem;
   }
 
   .session-meter-head {
@@ -523,28 +637,33 @@
   .progress-track {
     width: 100%;
     height: 7px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     overflow: hidden;
   }
 
   .progress-fill {
     height: 100%;
     width: 0;
-    border-radius: 999px;
-    background: var(--accent);
-    transition: width 280ms var(--ease-out);
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--accent), var(--oral));
+    transition: width 360ms var(--ease-liquid);
   }
 
-  /* 10-day timeline strip */
+  /* Liquid Glass Session Day Strip (21 - 30 Dec with sliding capsule pill & weekend bridge) */
   .strip-section {
     margin-bottom: 1.25rem;
   }
 
+  .strip-shell {
+    border-radius: 26px;
+    padding: 0.4375rem;
+    overflow: hidden;
+  }
+
   .strip-scroll {
     overflow-x: auto;
-    padding-bottom: 0.125rem;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-x;
     scrollbar-width: none;
@@ -556,74 +675,130 @@
   }
 
   .strip {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(10, minmax(6.1rem, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(5, minmax(5.65rem, 1fr)) minmax(6.6rem, 1.1fr) repeat(3, minmax(5.65rem, 1fr));
+    gap: 0.375rem;
     min-width: min-content;
+    align-items: stretch;
   }
 
   @media (min-width: 1024px) {
     .strip {
-      grid-template-columns: repeat(5, 1fr) 0.78fr 0.78fr repeat(3, 1fr);
+      grid-template-columns: repeat(5, 1fr) 1.22fr repeat(3, 1fr);
       min-width: 0;
     }
   }
 
+  /* Sliding Liquid Glass Pill inside the day strip */
+  .strip-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(94, 212, 198, 0.22) 0%, rgba(134, 195, 240, 0.14) 100%);
+    border: 1px solid rgba(168, 240, 232, 0.42);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 rgba(94, 212, 198, 0.22);
+    pointer-events: none;
+    z-index: 1;
+    transition:
+      transform 380ms var(--ease-liquid),
+      width 380ms var(--ease-liquid),
+      height 380ms var(--ease-liquid),
+      opacity 220ms var(--ease-out);
+  }
+
+  /* Curved L-arc corner glints on the sliding active day pill */
+  .strip-pill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.75px;
+    background:
+      radial-gradient(56px 40px at 0% 0%, rgba(212, 252, 248, 0.92), transparent 72%),
+      radial-gradient(56px 40px at 100% 100%, rgba(134, 195, 240, 0.8), transparent 72%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
   .strip-day {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 0.375rem;
-    min-block-size: 4.875rem;
-    padding: 0.625rem 0.6875rem;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--line);
-    background: var(--surface);
+    gap: 0.3125rem;
+    min-block-size: 4.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    background: transparent;
     text-align: left;
     transition:
-      border-color 150ms var(--ease-out),
-      background-color 150ms var(--ease-out),
-      transform 140ms var(--ease-out),
-      opacity 160ms var(--ease-out);
-  }
-
-  .strip-day.is-weekend {
-    background: var(--done-bg);
-    border-style: dashed;
-    border-color: var(--line);
-    opacity: 0.72;
-    cursor: default;
+      background-color 180ms var(--ease-liquid),
+      opacity 200ms var(--ease-out),
+      transform 140ms var(--ease-liquid);
   }
 
   @media (hover: hover) and (pointer: fine) {
     button.strip-day:hover {
-      border-color: var(--line-strong);
-      background: var(--surface-hover);
+      background: rgba(255, 255, 255, 0.06);
     }
   }
 
   button.strip-day:active {
-    transform: scale(0.97);
+    transform: scale(0.95);
   }
 
-  .strip-day.is-next {
-    border-color: var(--accent-line);
-    background: var(--accent-soft);
-  }
-
-  .strip-day.is-done {
-    background: var(--done-bg);
-    border-color: var(--line);
-  }
-
-  .strip-day.is-done .strip-date,
-  .strip-day.is-done .strip-tag {
+  /* Weekend bridge pill connecting week 1 and week 2 */
+  .weekend-bridge {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(255, 255, 255, 0.14);
     color: var(--text-3);
+    text-align: center;
+  }
+
+  .weekend-bridge-days {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    color: var(--text-2);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  .weekend-bridge-label {
+    font-size: 0.71875rem;
+    color: var(--text-3);
+    line-height: 1.1;
+  }
+
+  .strip-day.is-passed {
+    opacity: 0.52;
   }
 
   .strip-day.is-dimmed {
-    opacity: 0.32;
+    opacity: 0.26;
   }
 
   .strip-top {
@@ -650,13 +825,13 @@
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--text);
   }
 
-  .strip-day.is-next .strip-date,
-  .strip-day.is-next .strip-wd {
-    color: var(--accent);
+  .strip-day.is-selected .strip-date,
+  .strip-day.is-selected .strip-wd {
+    color: var(--accent-bright);
   }
 
   .strip-tag {
@@ -670,28 +845,26 @@
     text-overflow: ellipsis;
   }
 
-  /* Filter Bar with sliding indicator */
+  /* Filter Bar (Liquid Glass capsules) */
   .controls {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem 1rem;
     flex-wrap: wrap;
-    padding: 0.25rem 0 1rem;
+    padding: 0.125rem 0 1rem;
   }
 
   .filters {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.1875rem;
     flex-wrap: nowrap;
     overflow-x: auto;
     max-width: 100%;
     padding: 0.25rem;
-    border-radius: 12px;
-    background: var(--surface);
-    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
     scrollbar-width: none;
     -ms-overflow-style: none;
     touch-action: pan-x;
@@ -705,16 +878,17 @@
     position: absolute;
     top: 0;
     left: 0;
-    border-radius: 9px;
-    background: var(--surface-2);
-    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-pill);
+    background: linear-gradient(145deg, rgba(94, 212, 198, 0.22), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(168, 240, 232, 0.36);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
     pointer-events: none;
     z-index: 0;
     transition:
-      transform 240ms var(--ease-out),
-      width 240ms var(--ease-out),
-      height 240ms var(--ease-out),
-      opacity 160ms var(--ease-out);
+      transform 280ms var(--ease-liquid),
+      width 280ms var(--ease-liquid),
+      height 280ms var(--ease-liquid),
+      opacity 180ms var(--ease-out);
   }
 
   .filter-btn {
@@ -724,22 +898,20 @@
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
-    min-block-size: calc(var(--target-size) - 4px);
-    padding: 0.3125rem 0.6875rem;
-    border-radius: 9px;
-    border: 1px solid transparent;
-    background: transparent;
+    gap: 0.3125rem;
+    min-block-size: calc(var(--target-size) - 6px);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
     color: var(--text-2);
     font-size: 0.8125rem;
     font-weight: 500;
     user-select: none;
-    transition: color 160ms var(--ease-out), transform 140ms var(--ease-out);
+    transition: color 160ms var(--ease-out), transform 140ms var(--ease-liquid);
   }
 
   @media (max-width: 420px) {
     .filter-btn {
-      padding: 0.3125rem 0.4375rem;
+      padding: 0.25rem 0.48rem;
       gap: 0.25rem;
       font-size: 0.75rem;
     }
@@ -762,7 +934,7 @@
   }
 
   .filter-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.95);
   }
 
   .filter-btn[aria-pressed="true"] {
@@ -771,7 +943,7 @@
   }
 
   .filter-btn[aria-pressed="true"] .count {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .buildings-inline {
@@ -787,15 +959,22 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    min-block-size: 32px;
-    padding: 0.25rem 0.625rem;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: var(--surface);
+    min-block-size: 34px;
+    padding: 0.25rem 0.6875rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--glass-edge-soft);
+    background: rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
     color: var(--text-2);
     font-size: 0.78125rem;
     font-weight: 500;
-    transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 130ms var(--ease-out);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition:
+      border-color 150ms var(--ease-liquid),
+      background-color 150ms var(--ease-liquid),
+      color 150ms var(--ease-liquid),
+      transform 130ms var(--ease-liquid);
   }
 
   @media (max-width: 680px) {
@@ -806,22 +985,22 @@
 
   @media (hover: hover) and (pointer: fine) {
     .building-btn:hover {
-      border-color: var(--line-strong);
+      border-color: rgba(255, 255, 255, 0.2);
       color: var(--text);
     }
   }
 
   .building-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.95);
   }
 
   .building-btn[aria-pressed="true"] {
     background: var(--accent-soft);
     border-color: var(--accent-line);
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
-  /* Timetable Weeks */
+  /* Timetable Weeks (clean, comfortable, zero clutter) */
   .weeks {
     display: flex;
     flex-direction: column;
@@ -831,7 +1010,7 @@
   .week-block {
     display: flex;
     flex-direction: column;
-    gap: 0.5625rem;
+    gap: 0.625rem;
   }
 
   .week-head {
@@ -840,14 +1019,14 @@
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
-    padding: 0 0.25rem;
+    padding: 0 0.375rem;
   }
 
   .week-head h2 {
     margin: 0;
-    font-size: 1rem;
+    font-size: 1.03125rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     color: var(--text);
   }
 
@@ -857,20 +1036,17 @@
   }
 
   .ledger {
-    background: rgba(18, 25, 34, 0.92);
-    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
   }
 
   .exam-row {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0.75rem;
-    padding: 1.0625rem 1.0625rem;
-    border-bottom: 1px solid var(--line);
-    transition: background-color 170ms var(--ease-out);
+    padding: 1.0625rem 1.125rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    transition: background-color 180ms var(--ease-liquid);
   }
 
   .exam-row:last-child {
@@ -882,47 +1058,41 @@
   }
 
   .exam-row.is-next {
-    background: var(--accent-soft);
+    background: linear-gradient(90deg, rgba(94, 212, 198, 0.12) 0%, rgba(134, 195, 240, 0.04) 100%);
   }
 
-  .exam-row.is-done {
-    background: var(--done-bg);
+  .exam-row.is-passed {
+    opacity: 0.56;
   }
 
-  .exam-row.is-done .exam-title {
+  .exam-row.is-passed .exam-title {
     text-decoration: line-through;
-    text-decoration-color: var(--line-strong);
-    color: var(--text-3);
-  }
-
-  .exam-row.is-done .exam-teacher,
-  .exam-row.is-done .exam-subtitle {
-    color: var(--text-3);
+    text-decoration-color: rgba(179, 197, 204, 0.45);
   }
 
   .exam-row.is-flash {
-    animation: jump-pulse 950ms var(--ease-out);
+    animation: jump-pulse 1000ms var(--ease-out);
   }
 
   .exam-row.is-just-filtered {
-    animation: row-in 220ms var(--ease-out) both;
+    animation: row-in 240ms var(--ease-out) both;
   }
 
   @media (min-width: 1024px) {
     .exam-row {
-      grid-template-columns: 7.25rem minmax(0, 1fr) 12.5rem 13rem 7.75rem;
+      grid-template-columns: 7.25rem minmax(0, 1fr) 12.75rem 13.5rem 2.75rem;
       align-items: center;
       gap: 1.25rem;
-      padding: 1.0625rem 1.375rem;
+      padding: 1.125rem 1.5rem;
     }
 
     @media (hover: hover) and (pointer: fine) {
       .exam-row:hover {
-        background: var(--surface-hover);
+        background: rgba(255, 255, 255, 0.045);
       }
 
       .exam-row.is-next:hover {
-        background: rgba(78, 196, 181, 0.16);
+        background: linear-gradient(90deg, rgba(94, 212, 198, 0.16) 0%, rgba(134, 195, 240, 0.06) 100%);
       }
     }
   }
@@ -939,7 +1109,7 @@
     .cell-when {
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.25rem;
+      gap: 0.3125rem;
     }
   }
 
@@ -958,7 +1128,7 @@
   }
 
   .exam-row.is-next .when-day {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 
   .when-month {
@@ -971,16 +1141,17 @@
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--text);
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    padding: 0.125rem 0.5rem;
-    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.125rem 0.5625rem;
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
 
   .exam-row.is-next .when-time {
-    color: var(--accent);
+    color: var(--accent-bright);
     border-color: var(--accent-line);
-    background: rgba(78, 196, 181, 0.08);
+    background: rgba(94, 212, 198, 0.12);
   }
 
   /* Subject & Teacher */
@@ -1008,11 +1179,29 @@
     text-wrap: balance;
   }
 
-  .next-note {
-    font-size: 0.75rem;
+  .status-pill {
+    font-size: 0.71875rem;
     font-weight: 600;
-    color: var(--accent);
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-pill);
     white-space: nowrap;
+  }
+
+  .status-pill.next {
+    color: var(--accent-bright);
+    background: rgba(94, 212, 198, 0.14);
+    border: 1px solid rgba(94, 212, 198, 0.30);
+  }
+
+  .status-pill.live {
+    color: var(--accent-ink);
+    background: var(--accent);
+  }
+
+  .status-pill.passed {
+    color: var(--text-2);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
   }
 
   .exam-subtitle {
@@ -1051,21 +1240,21 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    padding: 0.25rem 0.4375rem;
-    margin-left: -0.4375rem;
-    border-radius: 6px;
+    padding: 0.25rem 0.5rem;
+    margin-left: -0.5rem;
+    border-radius: var(--radius-pill);
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--text);
     text-align: left;
-    transition: background-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+    transition: background-color 150ms var(--ease-liquid), transform 130ms var(--ease-liquid);
   }
 
   @media (max-width: 680px) {
     .copy-btn {
       min-block-size: 36px;
-      padding: 0.3125rem 0.5rem;
-      margin-left: -0.5rem;
+      padding: 0.3125rem 0.5625rem;
+      margin-left: -0.5625rem;
     }
   }
 
@@ -1078,12 +1267,12 @@
 
   @media (hover: hover) and (pointer: fine) {
     .copy-btn:hover {
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.08);
     }
   }
 
   .copy-btn:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
   }
 
   .copy-code {
@@ -1093,10 +1282,25 @@
   }
 
   /* Format Badge */
+  .row-actions-mobile-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    flex-wrap: nowrap;
+    padding-top: 0.625rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  @media (min-width: 1024px) {
+    .row-actions-mobile-wrap {
+      display: contents;
+    }
+  }
+
   .cell-format {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
     min-width: 0;
   }
 
@@ -1104,13 +1308,14 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    padding: 0.3125rem 0.625rem;
-    border-radius: 7px;
+    padding: 0.3125rem 0.6875rem;
+    border-radius: var(--radius-pill);
     font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.2;
     border: 1px solid transparent;
     max-width: 100%;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 
   .fmt-badge svg {
@@ -1137,92 +1342,60 @@
     border-color: var(--written-line);
   }
 
-  /* Actions */
   .cell-actions {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.375rem;
     flex-shrink: 0;
-  }
-
-  .row-actions-mobile-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.625rem;
-    flex-wrap: nowrap;
-    padding-top: 0.625rem;
-    border-top: 1px dashed var(--line);
-  }
-
-  @media (min-width: 1024px) {
-    .row-actions-mobile-wrap {
-      display: contents;
-    }
   }
 
   .action-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.3125rem;
     min-block-size: var(--target-size);
     min-inline-size: var(--target-size);
-    padding: 0.25rem 0.625rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-    background: var(--surface-2);
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
     color: var(--text-2);
-    font-size: 0.78125rem;
-    font-weight: 500;
-    user-select: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition:
-      background-color 140ms var(--ease-out),
-      border-color 140ms var(--ease-out),
-      color 140ms var(--ease-out),
-      transform 120ms var(--ease-out);
+      background-color 150ms var(--ease-liquid),
+      border-color 150ms var(--ease-liquid),
+      color 150ms var(--ease-liquid),
+      transform 130ms var(--ease-liquid);
   }
 
   .action-btn svg {
-    width: 0.9375rem;
-    height: 0.9375rem;
-    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .action-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--line-strong);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
       color: var(--text);
     }
   }
 
   .action-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.94);
   }
 
-  .action-btn.is-done {
-    background: var(--accent-soft);
-    border-color: var(--accent-line);
-    color: var(--accent);
-  }
-
-  .action-btn.is-done svg path {
-    stroke-dasharray: 24;
-    animation: check-draw 280ms var(--ease-out) forwards;
-  }
-
-  /* Weekend break */
+  /* Weekend break divider */
   .break-row {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.6875rem 1rem;
-    border-radius: var(--radius-md);
-    border: 1px dashed var(--line);
-    background: var(--done-bg);
+    padding: 0.6875rem 1.125rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
     color: var(--text-2);
     font-size: 0.8125rem;
     font-weight: 500;
@@ -1232,7 +1405,7 @@
   .break-row svg {
     width: 0.9375rem;
     height: 0.9375rem;
-    color: var(--text-3);
+    color: var(--accent);
     flex-shrink: 0;
   }
 
@@ -1241,8 +1414,6 @@
     display: none;
     padding: 2.25rem 1.5rem;
     text-align: center;
-    background: var(--surface);
-    border: 1px dashed var(--line-strong);
     border-radius: var(--radius-lg);
     color: var(--text-2);
   }
@@ -1259,8 +1430,7 @@
   /* Footer */
   .footer {
     margin-top: 2rem;
-    padding-top: 1.125rem;
-    border-top: 1px solid var(--line);
+    padding: 0.875rem 1rem 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1268,26 +1438,6 @@
     flex-wrap: wrap;
     font-size: 0.8125rem;
     color: var(--text-3);
-  }
-
-  .footer-links {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .footer-link {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    color: var(--text-2);
-    font-weight: 500;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .footer-link:hover {
-      color: var(--text);
-    }
   }
 
   /* Toast */
@@ -1298,18 +1448,20 @@
     transform: translate(-50%, 14px);
     opacity: 0;
     pointer-events: none;
-    background: var(--surface-2);
+    background: rgba(22, 34, 46, 0.82);
+    -webkit-backdrop-filter: var(--glass-blur-pill);
+    backdrop-filter: var(--glass-blur-pill);
     color: var(--text);
-    border: 1px solid var(--accent-line);
-    padding: 0.625rem 1rem;
-    border-radius: 10px;
+    border: 1px solid rgba(168, 240, 232, 0.34);
+    padding: 0.625rem 1.125rem;
+    border-radius: var(--radius-pill);
     font-size: 0.875rem;
     font-weight: 500;
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-glass);
     max-width: calc(100vw - 2rem);
     text-align: center;
     z-index: 60;
-    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    transition: opacity 200ms var(--ease-liquid), transform 220ms var(--ease-liquid);
   }
 
   .toast.is-show {
@@ -1329,11 +1481,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.75rem 0.875rem 0.75rem 1rem;
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    padding: 0.75rem 0.875rem 0.75rem 1.125rem;
+    border-radius: var(--radius-pill);
     z-index: 50;
   }
 
@@ -1344,7 +1493,7 @@
   .install-copy {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: 0.0625rem;
     min-width: 0;
   }
 
@@ -1355,7 +1504,7 @@
 
   .install-copy span {
     font-size: 0.75rem;
-    color: var(--text-3);
+    color: var(--text-2);
   }
 
   .install-actions {
@@ -1365,7 +1514,7 @@
     flex-shrink: 0;
   }
 
-  /* Animations */
+  /* Calm animations */
   @keyframes settle-in {
     from {
       opacity: 0;
@@ -1388,22 +1537,13 @@
     }
   }
 
-  @keyframes check-draw {
-    from {
-      stroke-dashoffset: 24;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
   @keyframes jump-pulse {
     0% {
-      background-color: rgba(78, 196, 181, 0.22);
+      background-color: rgba(94, 212, 198, 0.24);
       box-shadow: inset 0 0 0 1px var(--accent-line);
     }
     65% {
-      background-color: rgba(78, 196, 181, 0.16);
+      background-color: rgba(94, 212, 198, 0.14);
       box-shadow: inset 0 0 0 1px var(--accent-line);
     }
     100% {
@@ -1411,21 +1551,10 @@
     }
   }
 
-  .now-card {
-    animation: settle-in 360ms var(--ease-out) both;
-  }
-
-  .queue-card {
-    animation: settle-in 340ms var(--ease-out) 45ms both;
-  }
-
-  .strip-section {
-    animation: settle-in 300ms var(--ease-out) 85ms both;
-  }
-
-  .weeks {
-    animation: settle-in 300ms var(--ease-out) 120ms both;
-  }
+  .now-card { animation: settle-in 380ms var(--ease-liquid) both; }
+  .queue-card { animation: settle-in 340ms var(--ease-liquid) 45ms both; }
+  .strip-section { animation: settle-in 320ms var(--ease-liquid) 85ms both; }
+  .weeks { animation: settle-in 320ms var(--ease-liquid) 120ms both; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -1438,22 +1567,32 @@
   }
 
   @media (forced-colors: active) {
-    .btn, .filter-btn, .strip-day, .ledger, .now-card, .queue-card, .fmt-badge, .action-btn, .building-btn {
+    .glass, .btn, .strip-day, .fmt-badge, .action-btn, .building-btn {
       border: 1px solid CanvasText;
     }
-    .filter-btn[aria-pressed="true"], .strip-day.is-next, .building-btn[aria-pressed="true"] {
-      outline: 2px solid Highlight;
-      outline-offset: -2px;
+    .glass-arcs::before, .glass-sheen::after, .strip-pill::before {
+      display: none;
     }
   }
 </style>
 </head>
 <body>
 
+<!-- Subtle SVG Liquid Glass refraction filter (Chromium progressive enhancement) -->
+<svg class="svg-defs" aria-hidden="true">
+  <defs>
+    <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="2" seed="7" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
 <canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
 
 <div class="page">
-  <header class="header">
+  <header class="header glass">
     <div class="brand">
       <h1>КНиИС<span>-262/3</span></h1>
       <span class="brand-meta num">Зимняя сессия · 21 - 30 декабря 2026</span>
@@ -1484,9 +1623,8 @@
   </header>
 
   <main>
-    <!-- Immediately visible on phone & desktop: Nearest exam + next up queue -->
     <section class="top-grid" aria-label="Ближайшие экзамены">
-      <div class="now-card" id="nowCard" aria-live="polite">
+      <div class="now-card glass glass-arcs glass-sheen" id="nowCard" aria-live="polite">
         <div class="now-top">
           <span class="now-label" id="nowLabel">Ближайший экзамен</span>
           <span class="now-countdown num" id="nowCountdown">Загрузка...</span>
@@ -1505,19 +1643,19 @@
         <div class="now-actions" id="nowActions"></div>
       </div>
 
-      <aside class="queue-card" aria-label="Дальше по расписанию и прогресс">
+      <aside class="queue-card glass" aria-label="Дальше по расписанию и прогресс сессии">
         <div>
           <div class="queue-head">
             <h2 class="queue-title">Дальше по очереди</h2>
             <span class="queue-sub">10:00 (UTC+5)</span>
           </div>
-          <div class="queue-list" id="queueList" style="margin-top:0.75rem;"></div>
+          <div class="queue-list" id="queueList"></div>
         </div>
 
         <div class="session-meter">
           <div class="session-meter-head">
-            <span>Прогресс сессии</span>
-            <strong class="num" id="progressLabel">Сдано 0 из 8</strong>
+            <span>Ход сессии</span>
+            <strong class="num" id="progressLabel">Прошло 0 из 8</strong>
           </div>
           <div class="progress-track" aria-hidden="true">
             <div class="progress-fill" id="progressFill"></div>
@@ -1526,14 +1664,17 @@
       </aside>
     </section>
 
+    <!-- Single Liquid Glass ribbon for 21 - 30 Dec with sliding capsule pill & weekend bridge -->
     <section class="strip-section" aria-label="Лента дней сессии">
-      <div class="strip-scroll">
-        <div class="strip" id="dayStrip"></div>
+      <div class="strip-shell glass">
+        <div class="strip-scroll" id="stripScroll">
+          <div class="strip" id="dayStrip"></div>
+        </div>
       </div>
     </section>
 
     <div class="controls" aria-label="Фильтры">
-      <div class="filters" id="formatFilters" role="group" aria-label="Фильтр по формату">
+      <div class="filters glass liquid-refract" id="formatFilters" role="group" aria-label="Фильтр по формату">
         <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
         <button type="button" class="filter-btn" data-format="all" aria-pressed="true">
           Все <span class="count num">8</span>
@@ -1560,7 +1701,7 @@
 
     <div class="weeks" id="weeksContainer"></div>
 
-    <div class="empty-state" id="emptyState">
+    <div class="empty-state glass" id="emptyState">
       <p>По выбранному фильтру экзаменов нет.</p>
       <button type="button" class="btn" id="resetFiltersBtn">Сбросить фильтры</button>
     </div>
@@ -1568,19 +1709,16 @@
 
   <footer class="footer">
     <span>КНиИС-262/3 · КазУТБ · Нажми на аудиторию или код, чтобы скопировать</span>
-    <div class="footer-links">
-      <button type="button" class="footer-link" id="resetDoneBtn" style="display:none;">Сбросить отметки</button>
-      <span class="num">2026</span>
-    </div>
+    <span class="num">2026</span>
   </footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="install-bar" id="installBar" role="region" aria-label="Установка приложения">
+<div class="install-bar glass glass-arcs" id="installBar" role="region" aria-label="Установка приложения">
   <div class="install-copy">
     <strong>Установить КНиИС-262/3</strong>
-    <span>Быстрый доступ к экзаменам с главного экрана</span>
+    <span>Быстрый доступ к экзаменам с экрана телефона</span>
   </div>
   <div class="install-actions">
     <button type="button" class="btn btn-accent" id="installConfirmBtn">Установить</button>
@@ -1756,57 +1894,27 @@
     }
   ];
 
-  const CALENDAR_DAYS = [
-    { date: '2026-12-21', day: '21', wd: 'Пн' },
-    { date: '2026-12-22', day: '22', wd: 'Вт' },
-    { date: '2026-12-23', day: '23', wd: 'Ср' },
-    { date: '2026-12-24', day: '24', wd: 'Чт' },
-    { date: '2026-12-25', day: '25', wd: 'Пт' },
-    { date: '2026-12-26', day: '26', wd: 'Сб', weekend: true },
-    { date: '2026-12-27', day: '27', wd: 'Вс', weekend: true },
-    { date: '2026-12-28', day: '28', wd: 'Пн' },
-    { date: '2026-12-29', day: '29', wd: 'Вт' },
-    { date: '2026-12-30', day: '30', wd: 'Ср' }
-  ];
-
   const ICONS = {
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>',
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
-    circle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
     oral: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
     test: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
     written: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     breakIcon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>'
   };
 
-  const STORAGE_DONE = 'kniis_exams_done_2026';
   const STORAGE_NOTIFY = 'kniis_exam_notify_2026';
 
   let activeFormat = 'all';
   let activeBuilding = 'all';
-  let doneSet = loadDone();
+  let selectedDayId = null;
   let notifyEnabled = localStorage.getItem(STORAGE_NOTIFY) === 'true';
   const sentAlerts = new Set();
   let toastTimer = null;
-
-  function loadDone() {
-    try {
-      const raw = localStorage.getItem(STORAGE_DONE);
-      return new Set(raw ? JSON.parse(raw) : []);
-    } catch (e) {
-      return new Set();
-    }
-  }
-
-  function saveDone() {
-    try {
-      localStorage.setItem(STORAGE_DONE, JSON.stringify(Array.from(doneSet)));
-    } catch (e) {}
-  }
 
   function escapeHtml(str) {
     return String(str)
@@ -1827,25 +1935,28 @@
   function getExamState() {
     const now = new Date();
     let liveExam = null;
+    let passedCount = 0;
     const upcoming = [];
 
     for (const exam of EXAMS) {
       const st = examStartDate(exam);
       const en = examEndDate(exam);
-      if (now >= st && now < en) {
+      if (now >= en) {
+        passedCount++;
+      } else if (now >= st && now < en) {
         liveExam = exam;
-      } else if (now < st && !doneSet.has(exam.id)) {
+      } else {
         upcoming.push(exam);
       }
     }
 
-    if (!liveExam && upcoming.length === 0) {
-      for (const exam of EXAMS) {
-        if (now < examStartDate(exam)) upcoming.push(exam);
-      }
-    }
+    const nextExam = liveExam ? null : (upcoming[0] || null);
+    const queue = liveExam ? upcoming.slice(0, 2) : upcoming.slice(1, 3);
+    return { now, liveExam, nextExam, queue, passedCount };
+  }
 
-    return { now, liveExam, nextExam: upcoming[0] || null, queue: upcoming.slice(liveExam ? 0 : 1, liveExam ? 2 : 3) };
+  function isPassed(exam, now) {
+    return now >= examEndDate(exam);
   }
 
   function formatDuration(ms) {
@@ -1863,7 +1974,7 @@
     el.textContent = msg;
     el.classList.add('is-show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('is-show'), 2800);
+    toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600);
   }
 
   async function copyText(text) {
@@ -1959,7 +2070,7 @@
   }
 
   function renderTopCards() {
-    const { now, liveExam, nextExam, queue } = getExamState();
+    const { now, liveExam, nextExam, queue, passedCount } = getExamState();
     const target = liveExam || nextExam;
 
     const labelEl = document.getElementById('nowLabel');
@@ -1974,10 +2085,10 @@
 
     if (!target) {
       labelEl.innerHTML = ICONS.check + ' <span>Сессия завершена</span>';
-      cdEl.textContent = doneSet.size + ' / ' + EXAMS.length;
+      cdEl.textContent = EXAMS.length + ' / ' + EXAMS.length;
       timeEl.textContent = 'Готово';
-      dateEl.textContent = 'Все даты прошли';
-      titleEl.textContent = 'Экзамены по расписанию завершены';
+      dateEl.textContent = '21 - 30 декабря 2026';
+      titleEl.textContent = 'Все экзамены по расписанию прошли';
       teacherEl.innerHTML = '';
       progWrap.style.display = 'none';
       actionsEl.innerHTML = '';
@@ -2006,7 +2117,7 @@
 
     const qEl = document.getElementById('queueList');
     if (queue.length === 0) {
-      qEl.innerHTML = '<div class="queue-item" style="cursor:default;"><div class="queue-item-left"><span class="queue-item-name">Следующих экзаменов нет</span><span class="queue-item-meta">Все оставшиеся даты показаны слева</span></div></div>';
+      qEl.innerHTML = '<div class="queue-item" style="cursor:default;"><div class="queue-item-left"><span class="queue-item-name">Следующих экзаменов нет</span><span class="queue-item-meta">Все даты обновлены автоматически</span></div></div>';
     } else {
       qEl.innerHTML = queue.map(exam =>
         '<button type="button" class="queue-item" data-jump="' + exam.id + '">' +
@@ -2018,51 +2129,88 @@
         '</button>'
       ).join('');
     }
+
+    document.getElementById('progressLabel').textContent = 'Прошло ' + passedCount + ' из ' + EXAMS.length;
+    document.getElementById('progressFill').style.width = Math.round((passedCount / EXAMS.length) * 100) + '%';
   }
 
   function renderStrip() {
     const container = document.getElementById('dayStrip');
-    const { liveExam, nextExam } = getExamState();
-    const targetId = liveExam ? liveExam.id : (nextExam ? nextExam.id : null);
+    const { now, liveExam, nextExam } = getExamState();
+    const fallbackId = liveExam ? liveExam.id : (nextExam ? nextExam.id : EXAMS[EXAMS.length - 1].id);
+    if (!selectedDayId) selectedDayId = fallbackId;
 
-    container.innerHTML = CALENDAR_DAYS.map(cd => {
-      if (cd.weekend) {
-        return '<div class="strip-day is-weekend" aria-label="' + cd.wd + ', ' + cd.day + ' декабря, выходной">' +
-          '<div class="strip-top"><span class="strip-wd">' + cd.wd + '</span></div>' +
-          '<span class="strip-date num">' + cd.day + '</span>' +
-          '<span class="strip-tag">Выходной</span>' +
-        '</div>';
-      }
+    const w1 = EXAMS.filter(e => e.week === 1);
+    const w2 = EXAMS.filter(e => e.week === 2);
 
-      const exam = EXAMS.find(e => e.date === cd.date);
-      if (!exam) return '';
-      const isDone = doneSet.has(exam.id);
-      const isNext = exam.id === targetId && !isDone;
+    const tileHtml = exam => {
+      const passed = isPassed(exam, now);
+      const isSelected = exam.id === selectedDayId;
       const isDimmed = !matchesFilters(exam);
       const cls = ['strip-day'];
-      if (isNext) cls.push('is-next');
-      if (isDone) cls.push('is-done');
+      if (isSelected) cls.push('is-selected');
+      if (passed) cls.push('is-passed');
       if (isDimmed) cls.push('is-dimmed');
 
       return '<button type="button" class="' + cls.join(' ') + '" data-jump="' + exam.id + '" title="' + escapeHtml(exam.title) + '">' +
         '<div class="strip-top">' +
-          '<span class="strip-wd">' + cd.wd + '</span>' +
-          (isDone ? '<span class="strip-check">' + ICONS.check + '</span>' : '') +
+          '<span class="strip-wd">' + exam.weekdayShort + '</span>' +
+          (passed ? '<span class="strip-check">' + ICONS.check + '</span>' : '') +
         '</div>' +
-        '<span class="strip-date num">' + cd.day + '</span>' +
+        '<span class="strip-date num">' + exam.day + '</span>' +
         '<span class="strip-tag">' + escapeHtml(exam.shortTitle) + '</span>' +
       '</button>';
-    }).join('');
+    };
+
+    const bridgeHtml =
+      '<div class="weekend-bridge" aria-label="26 и 27 декабря, выходные между неделями">' +
+        '<span class="weekend-bridge-days num">26 - 27</span>' +
+        '<span class="weekend-bridge-label">выходные</span>' +
+      '</div>';
+
+    container.innerHTML =
+      '<span class="strip-pill" id="stripPill" aria-hidden="true"></span>' +
+      w1.map(tileHtml).join('') +
+      bridgeHtml +
+      w2.map(tileHtml).join('');
+
+    moveStripPill(false);
   }
 
-  function renderExamRow(exam, targetId) {
-    const isDone = doneSet.has(exam.id);
-    const isNext = exam.id === targetId && !isDone;
+  function moveStripPill(animate = true) {
+    const strip = document.getElementById('dayStrip');
+    const pill = document.getElementById('stripPill');
+    if (!strip || !pill) return;
+    const active = strip.querySelector('.strip-day.is-selected');
+    if (!active) {
+      pill.style.opacity = '0';
+      return;
+    }
+    if (!animate) pill.style.transition = 'none';
+    pill.style.opacity = '1';
+    pill.style.width = active.offsetWidth + 'px';
+    pill.style.height = active.offsetHeight + 'px';
+    pill.style.transform = 'translate(' + active.offsetLeft + 'px, ' + active.offsetTop + 'px)';
+    if (!animate) {
+      void pill.offsetWidth;
+      pill.style.transition = '';
+    }
+  }
+
+  function renderExamRow(exam, targetId, now) {
+    const passed = isPassed(exam, now);
+    const isNext = exam.id === targetId && !passed;
+    const isLive = now >= examStartDate(exam) && now < examEndDate(exam);
     const isHidden = !matchesFilters(exam);
     const cls = ['exam-row'];
-    if (isNext) cls.push('is-next');
-    if (isDone) cls.push('is-done');
+    if (isNext || isLive) cls.push('is-next');
+    if (passed) cls.push('is-passed');
     if (isHidden) cls.push('is-hidden');
+
+    let statusHtml = '';
+    if (isLive) statusHtml = '<span class="status-pill live">Идёт сейчас</span>';
+    else if (isNext) statusHtml = '<span class="status-pill next">Ближайший</span>';
+    else if (passed) statusHtml = '<span class="status-pill passed">Прошёл</span>';
 
     return '<article class="' + cls.join(' ') + '" id="exam-' + exam.id + '" data-id="' + exam.id + '">' +
       '<div class="cell-when">' +
@@ -2076,7 +2224,7 @@
       '<div class="cell-subject">' +
         '<div class="exam-title-row">' +
           '<h3 class="exam-title">' + escapeHtml(exam.title) + '</h3>' +
-          (isNext ? '<span class="next-note">Ближайший</span>' : '') +
+          statusHtml +
         '</div>' +
         (exam.subtitle ? '<p class="exam-subtitle">' + escapeHtml(exam.subtitle) + '</p>' : '') +
         '<span class="exam-teacher">' + ICONS.user + '<span>' + escapeHtml(exam.teacher) + '</span></span>' +
@@ -2099,10 +2247,6 @@
           '<button type="button" class="action-btn" data-ics="' + exam.id + '" title="Добавить в календарь" aria-label="Добавить ' + escapeHtml(exam.shortTitle) + ' в календарь">' +
             ICONS.calendar +
           '</button>' +
-          '<button type="button" class="action-btn' + (isDone ? ' is-done' : '') + '" data-toggle-done="' + exam.id + '" aria-pressed="' + isDone + '" aria-label="Отметить ' + escapeHtml(exam.shortTitle) + ' как сданный">' +
-            (isDone ? ICONS.check : ICONS.circle) +
-            '<span>' + (isDone ? 'Сдано' : 'Сдать') + '</span>' +
-          '</button>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -2111,7 +2255,7 @@
   function renderWeeks() {
     const container = document.getElementById('weeksContainer');
     const emptyEl = document.getElementById('emptyState');
-    const { liveExam, nextExam } = getExamState();
+    const { now, liveExam, nextExam } = getExamState();
     const targetId = liveExam ? liveExam.id : (nextExam ? nextExam.id : null);
 
     const w1 = EXAMS.filter(e => e.week === 1);
@@ -2123,30 +2267,21 @@
     if (w1Visible > 0) {
       html += '<section class="week-block" aria-labelledby="week1-heading">' +
         '<div class="week-head"><h2 id="week1-heading">Первая неделя</h2><span class="num">21 - 25 декабря · ' + w1Visible + ' экз.</span></div>' +
-        '<div class="ledger">' + w1.map(e => renderExamRow(e, targetId)).join('') + '</div>' +
+        '<div class="ledger glass">' + w1.map(e => renderExamRow(e, targetId, now)).join('') + '</div>' +
       '</section>';
     }
     if (w1Visible > 0 && w2Visible > 0) {
-      html += '<div class="break-row">' + ICONS.breakIcon + '<span>Сб - Вс, 26 - 27 декабря: выходные, перерыв перед второй неделей</span></div>';
+      html += '<div class="break-row">' + ICONS.breakIcon + '<span>Сб - Вс, 26 - 27 декабря: выходные перед второй неделей</span></div>';
     }
     if (w2Visible > 0) {
       html += '<section class="week-block" aria-labelledby="week2-heading">' +
         '<div class="week-head"><h2 id="week2-heading">Вторая неделя</h2><span class="num">28 - 30 декабря · ' + w2Visible + ' экз.</span></div>' +
-        '<div class="ledger">' + w2.map(e => renderExamRow(e, targetId)).join('') + '</div>' +
+        '<div class="ledger glass">' + w2.map(e => renderExamRow(e, targetId, now)).join('') + '</div>' +
       '</section>';
     }
 
     container.innerHTML = html;
     emptyEl.classList.toggle('is-visible', w1Visible === 0 && w2Visible === 0);
-  }
-
-  function updateProgress() {
-    const count = doneSet.size;
-    const total = EXAMS.length;
-    document.getElementById('progressLabel').textContent = 'Сдано ' + count + ' из ' + total;
-    document.getElementById('progressFill').style.width = Math.round((count / total) * 100) + '%';
-    const resetBtn = document.getElementById('resetDoneBtn');
-    if (resetBtn) resetBtn.style.display = count > 0 ? 'inline' : 'none';
   }
 
   function moveFilterIndicator() {
@@ -2183,36 +2318,43 @@
     moveFilterIndicator();
   }
 
-  function renderAll() {
-    renderTopCards();
-    renderStrip();
-    renderWeeks();
-    updateProgress();
-  }
-
-  function jumpToExam(examId) {
+  function selectAndJump(examId) {
     const exam = EXAMS.find(e => e.id === examId);
     if (!exam) return;
+
+    selectedDayId = examId;
+    document.querySelectorAll('#dayStrip .strip-day').forEach(btn => {
+      btn.classList.toggle('is-selected', btn.dataset.jump === examId);
+    });
+    moveStripPill(true);
+
     if (!matchesFilters(exam)) {
       activeFormat = 'all';
       activeBuilding = 'all';
       syncFilterButtons();
-      renderAll();
+      renderWeeks();
+      document.querySelectorAll('#dayStrip .strip-day').forEach(btn => btn.classList.remove('is-dimmed'));
     }
+
     const row = document.getElementById('exam-' + examId);
     if (!row) return;
     row.scrollIntoView({ behavior: 'smooth', block: 'center' });
     row.classList.remove('is-flash');
     void row.offsetWidth;
     row.classList.add('is-flash');
-    setTimeout(() => row.classList.remove('is-flash'), 960);
+    setTimeout(() => row.classList.remove('is-flash'), 1020);
+  }
+
+  function renderAll() {
+    renderTopCards();
+    renderStrip();
+    renderWeeks();
   }
 
   function checkNotifications() {
     if (!notifyEnabled || !('Notification' in window) || Notification.permission !== 'granted') return;
     const now = new Date();
     EXAMS.forEach(exam => {
-      if (doneSet.has(exam.id)) return;
       const diffMin = Math.round((examStartDate(exam) - now) / 60000);
       if (diffMin === 60 || diffMin === 15) {
         const key = exam.id + '-' + diffMin;
@@ -2241,7 +2383,7 @@
   // Events
   document.addEventListener('click', e => {
     const jump = e.target.closest('[data-jump]');
-    if (jump) { jumpToExam(jump.dataset.jump); return; }
+    if (jump) { selectAndJump(jump.dataset.jump); return; }
 
     const copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) { copyText(copyBtn.dataset.copy); return; }
@@ -2250,21 +2392,6 @@
     if (icsBtn) {
       const exam = EXAMS.find(x => x.id === icsBtn.dataset.ics);
       if (exam) downloadIcs([exam], 'exam-' + exam.date + '.ics');
-      return;
-    }
-
-    const doneBtn = e.target.closest('[data-toggle-done]');
-    if (doneBtn) {
-      const id = doneBtn.dataset.toggleDone;
-      if (doneSet.has(id)) {
-        doneSet.delete(id);
-        showToast('Отметка снята');
-      } else {
-        doneSet.add(id);
-        showToast('Экзамен отмечен как сданный');
-      }
-      saveDone();
-      renderAll();
       return;
     }
 
@@ -2301,13 +2428,6 @@
     animateFilteredRows();
   });
 
-  document.getElementById('resetDoneBtn').addEventListener('click', () => {
-    doneSet.clear();
-    saveDone();
-    renderAll();
-    showToast('Все отметки сброшены');
-  });
-
   document.getElementById('notifyBtn').addEventListener('click', async () => {
     if (!('Notification' in window)) {
       showToast('На iOS добавьте страницу на экран «Домой» через Safari');
@@ -2330,6 +2450,16 @@
       showToast('Разрешите уведомления в настройках браузера');
     }
   });
+
+  // Gentle pointer sheen on hero Liquid Glass card
+  const nowCard = document.getElementById('nowCard');
+  if (nowCard && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    nowCard.addEventListener('pointermove', e => {
+      const r = nowCard.getBoundingClientRect();
+      nowCard.style.setProperty('--gx', Math.round(((e.clientX - r.left) / r.width) * 100) + '%');
+      nowCard.style.setProperty('--gy', Math.round(((e.clientY - r.top) / r.height) * 100) + '%');
+    }, { passive: true });
+  }
 
   // PWA install prompt
   let deferredPrompt = null;
@@ -2362,33 +2492,27 @@
     try { localStorage.setItem('kniis_install_dismissed', 'true'); } catch (e) {}
   });
 
-  // Subtle animated node graph background (paused on reduced-motion & hidden tabs)
+  // Ambient deep-teal fluid glow + subtle constellation graph behind Liquid Glass
   (function initBgCanvas() {
     const canvas = document.getElementById('bgCanvas');
     if (!canvas) return;
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let nodes = [];
-    let rafId = null;
+    let width = 0, height = 0, dpr = 1, nodes = [], rafId = null;
     const pointer = { x: -9999, y: -9999, active: false };
 
     function createNodes() {
       const isCompact = width < 700;
-      const count = isCompact ? 22 : Math.min(46, Math.max(28, Math.floor((width * height) / 36000)));
-      const maxSpeed = isCompact ? 0.16 : 0.22;
+      const count = isCompact ? 20 : Math.min(44, Math.max(26, Math.floor((width * height) / 36000)));
+      const maxSpeed = isCompact ? 0.14 : 0.2;
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * maxSpeed * 2,
         vy: (Math.random() - 0.5) * maxSpeed * 2,
-        r: 1.4 + Math.random() * 1.4,
+        r: 1.4 + Math.random() * 1.5,
         phase: Math.random() * Math.PI * 2,
         teal: i % 3 !== 0
       }));
@@ -2404,20 +2528,50 @@
       createNodes();
     }
 
+    function drawAmbientGlow(x, y, r, color) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, color);
+      g.addColorStop(1, 'rgba(7, 13, 18, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     function draw(ts) {
       const t = ts * 0.001;
-      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#070d12';
+      ctx.fillRect(0, 0, width, height);
 
-      const linkDist = width < 700 ? 125 : 165;
+      // Slow drifting deep sea-teal light fields for authentic Liquid Glass refraction
+      drawAmbientGlow(
+        width * (0.22 + Math.sin(t * 0.16) * 0.08),
+        height * (0.18 + Math.cos(t * 0.13) * 0.07),
+        Math.max(width, height) * 0.42,
+        'rgba(46, 152, 146, 0.24)'
+      );
+      drawAmbientGlow(
+        width * (0.78 + Math.cos(t * 0.14) * 0.09),
+        height * (0.62 + Math.sin(t * 0.18) * 0.08),
+        Math.max(width, height) * 0.46,
+        'rgba(46, 108, 162, 0.22)'
+      );
+      drawAmbientGlow(
+        width * (0.50 + Math.sin(t * 0.11 + 1.4) * 0.10),
+        height * (0.90 + Math.cos(t * 0.15) * 0.05),
+        Math.max(width, height) * 0.36,
+        'rgba(52, 138, 130, 0.14)'
+      );
+
+      // Subtle constellation graph
+      const linkDist = width < 700 ? 125 : 168;
       const linkDistSq = linkDist * linkDist;
-      const ptrDist = 170;
-      const ptrDistSq = ptrDist * ptrDist;
+      const ptrDistSq = 175 * 175;
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         n.x += n.vx;
         n.y += n.vy;
-
         if (n.x < -20) n.x = width + 20;
         else if (n.x > width + 20) n.x = -20;
         if (n.y < -20) n.y = height + 20;
@@ -2429,10 +2583,10 @@
           const dy = n.y - m.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < linkDistSq) {
-            const alpha = (1 - d2 / linkDistSq) * 0.14;
+            const alpha = (1 - d2 / linkDistSq) * 0.16;
             ctx.strokeStyle = (n.teal || m.teal)
-              ? 'rgba(78, 196, 181, ' + alpha.toFixed(3) + ')'
-              : 'rgba(122, 184, 232, ' + alpha.toFixed(3) + ')';
+              ? 'rgba(94, 212, 198, ' + alpha.toFixed(3) + ')'
+              : 'rgba(134, 195, 240, ' + alpha.toFixed(3) + ')';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
@@ -2446,8 +2600,8 @@
           const pdy = n.y - pointer.y;
           const pd2 = pdx * pdx + pdy * pdy;
           if (pd2 < ptrDistSq) {
-            const alpha = (1 - pd2 / ptrDistSq) * 0.24;
-            ctx.strokeStyle = 'rgba(78, 196, 181, ' + alpha.toFixed(3) + ')';
+            const alpha = (1 - pd2 / ptrDistSq) * 0.28;
+            ctx.strokeStyle = 'rgba(141, 230, 219, ' + alpha.toFixed(3) + ')';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
@@ -2459,11 +2613,11 @@
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        const pulse = 0.72 + Math.sin(t * 1.1 + n.phase) * 0.28;
-        const alpha = (n.teal ? 0.34 : 0.28) * pulse;
+        const pulse = 0.72 + Math.sin(t * 1.15 + n.phase) * 0.28;
+        const alpha = (n.teal ? 0.42 : 0.34) * pulse;
         ctx.fillStyle = n.teal
-          ? 'rgba(78, 196, 181, ' + alpha.toFixed(3) + ')'
-          : 'rgba(122, 184, 232, ' + alpha.toFixed(3) + ')';
+          ? 'rgba(110, 224, 210, ' + alpha.toFixed(3) + ')'
+          : 'rgba(140, 200, 242, ' + alpha.toFixed(3) + ')';
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
@@ -2472,16 +2626,8 @@
       rafId = requestAnimationFrame(draw);
     }
 
-    function start() {
-      if (!rafId) rafId = requestAnimationFrame(draw);
-    }
-
-    function stop() {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    }
+    function start() { if (!rafId) rafId = requestAnimationFrame(draw); }
+    function stop() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
 
     resize();
     start();
@@ -2500,26 +2646,27 @@
       }
     }, { passive: true });
 
-    window.addEventListener('pointerleave', () => {
-      pointer.active = false;
-    }, { passive: true });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stop();
-      else start();
-    });
+    window.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
   })();
 
-  // Init
+  // Init (auto-updates status, countdown, progress every 30s)
   updateNotifyUI();
   renderAll();
   syncFilterButtons();
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(moveFilterIndicator);
+    document.fonts.ready.then(() => {
+      moveFilterIndicator();
+      moveStripPill(false);
+    });
   }
-  window.addEventListener('resize', moveFilterIndicator, { passive: true });
+  window.addEventListener('resize', () => {
+    moveFilterIndicator();
+    moveStripPill(false);
+  }, { passive: true });
+
   setInterval(() => {
-    renderTopCards();
+    renderAll();
     checkNotifications();
   }, 30000);
 </script>
