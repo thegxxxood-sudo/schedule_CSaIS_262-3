@@ -1,10 +1,11 @@
 {
-  "name": "Расписание КНиИС-262/3",
+  "name": "Экзамены КНиИС-262/3",
   "short_name": "КНиИС",
+  "description": "Расписание зимней экзаменационной сессии группы КНиИС-262/3 (21 - 30 декабря 2026)",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#07090e",
-  "theme_color": "#07090e",
+  "background_color": "#0b1015",
+  "theme_color": "#0b1015",
   "icons": [
     {
       "src": "icon-512.png",
